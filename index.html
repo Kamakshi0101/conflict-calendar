@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calendar Conflict Resolver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 style="color:#DBAFA0;">Conflict Calendar</h1>
+            </div>
+            <div class="header-center">
+                <div class="date-display" id="currentDate"></div>
+            </div>
+            <div class="header-right">
+                
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Event Form -->
+            <section id="formPanel" class="left-panel">
+                <div class="panel-card">
+                    <h2 style="color:#DBAFA0;">➕ Add New Event</h2>
+                    
+                    <form id="eventForm" class="event-form">
+                        <div class="form-group">
+                            <label for="eventLabel" >Event Label</label>
+                            <input type="text" id="eventLabel" placeholder="Enter event name..." maxlength="50" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startTime">Start Time</label>
+                                <input type="time" id="startTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endTime">End Time</label>
+                                <input type="time" id="endTime" required>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label>Suggestion Strategy</label>
+                            <div class="strategy-toggle">
+                                <label class="radio-option">
+                                    <input type="radio" name="suggestionStrategy" value="greedy" checked>
+                                    <span class="radio-label">
+                                        
+                                        <span class="strategy-text">
+                                            <span class="strategy-name">Greedy (Earliest Fit)</span>
+                                            <span class="strategy-desc">Find the earliest available slot</span>
+                                        </span>
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="suggestionStrategy" value="bestfit">
+                                    <span class="radio-label">
+                                       
+                                        <span class="strategy-text">
+                                            <span class="strategy-name">Best Fit</span>
+                                            <span class="strategy-desc">Find the most optimal slot</span>
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                
+                                <span class="btn-text">Add Event</span>
+                            </button>
+                            <button type="button" id="clearFormBtn" class="btn btn-secondary">
+                                
+                                <span class="btn-text">Clear</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Event Status Display -->
+                    <div id="eventStatus" class="event-status">
+                        <div class="status-placeholder">
+                            <p>Add an event to see status and suggestions</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel - Calendar View -->
+            <section class="center-panel">
+                <div class="panel-card">
+                    <!-- Calendar Header -->
+                    <div class="calendar-header">
+                        <div class="calendar-nav">
+                            <button id="datePickerBtn" class="btn btn-icon btn-primary">
+                                <span>📅</span>
+                            </button>
+                            <button id="prevDayBtn" class="btn btn-icon btn-primary">
+                                <span>◀</span>
+                            </button>
+                            <button id="todayBtn" class="btn btn-secondary">Today</button>
+                            <button id="nextDayBtn" class="btn btn-icon btn-primary">
+                                <span>▶</span>
+                            </button>
+
+                        </div>
+                        <div class="calender-wrapper">
+
+                        <div class="calendar-controls">
+                            <div class="view-toggle">
+                                <button id="dayViewBtn" class="btn btn-toggle active">Day</button>
+                                <button id="monthViewBtn" class="btn btn-toggle">Month</button>
+                            </div>
+                            <button id="gridToggleBtn" class="btn btn-icon">
+                                <span>📋</span>
+                            </button>
+                            <button id="filterBtn" class="btn btn-icon">
+                                <span>⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="calendar-container">
+                        <!-- Time Axis (Horizontal at top) -->
+                        <div class="time-axis-horizontal">
+                            <!-- <div class="time-header-cell">Time</div> -->
+                            <div class="time-slots-horizontal">
+                                <!-- Time slots will be generated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Calendar Grid -->
+                        <div class="calendar-grid">
+                            
+                            
+                            <div class="timeline-grid">
+                                <!-- Timeline grid will be generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Event List & Statistics -->
+            <section class="right-panel">
+                <div class="panel-card">
+                    <h2 style="color:#DBAFA0;"> Event List</h2>
+                    <div id="eventList" class="event-list">
+                        <div class="empty-state">
+                            <p>No events scheduled yet</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <h2 style="color:#DBAFA0;"> DSA Engine</h2>
+                    <div class="dsa-info">
+                        <div class="info-item">
+                            <span class="info-label">Storage Mode:</span>
+                            <span id="storageMode" class="info-value">Array</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Event Count:</span>
+                            <span id="eventCount" class="info-value">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Threshold:</span>
+                            <span class="info-value">5</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Time Complexity:</span>
+                            <span id="timeComplexity" class="info-value">O(log n)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+
+        <!-- Date Picker Modal -->
+        <div id="datePickerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📅 Select Date</h3>
+                    <button id="closeDatePickerBtn" class="btn btn-icon">✕</button>
+                </div>
+                <div class="modal-body">
+                    <input type="date" id="datePicker" class="date-input">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip for event details -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
